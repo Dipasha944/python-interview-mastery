@@ -334,6 +334,12 @@ Just write `if x:`.
 ```python
 r = range(1_000_000_000)   # instant, uses tiny memory
 print(5 in r)              # True, fast (math, not scanning)
+list(range(5))    stores: [0, 1, 2, 3, 4]       memory grows with size
+range(5)          stores: start=0, stop=5, step=1   tiny, always the same size
+                  stores: start=1, stop=5, step=1
+                  stores: start=2, stop=5, step=1
+                  .....
+range is a lazy sequence that stores only start, stop and step, so memory is constant and x in range(...) is O(1) arithmetic, not a scan. Convert to a list only when you need one
 ```
 
 ### Gotcha 5: `or` with valid falsy values

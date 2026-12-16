@@ -110,8 +110,10 @@ flowchart LR
 ---
 
 ## 4. How arguments are passed (very common question)
-
-Python passes **a reference to the object** (called "pass by object reference" or "pass by assignment").
+a  ──────>  [1, 2]
+name        object
+The object is [1, 2]. a is just the name that points to it. but casually we say a is an obj of type list
+Python passes **a reference to the object** (called "pass by object reference" or "pass by assignment"). "Passes a reference to the object": the function receives the same object, not a copy of it.
 
 ```python
 def change(n, items):
@@ -240,7 +242,8 @@ flowchart LR
 ```
 
 ### Gotcha 3: `+=` on a tuple holding a list
-
+Tuples and lists have the same big-O. Tuples are slightly lighter and faster to create, and being immutable and hashable is the real difference."
+tuple is built once at compile time
 ```python
 t = ([1, 2], 3)
 try:

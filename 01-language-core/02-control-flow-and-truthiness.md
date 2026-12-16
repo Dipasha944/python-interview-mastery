@@ -324,7 +324,7 @@ nums = [n for n in nums if n % 2 != 0]
 ```python
 x = 5
 print(x == True)   # False  (5 is not equal to 1)
-print(bool(x))     # True
+print(bool(x))     # True as bool(x) returns True because in Python, every number is considered "truthy" except zero (0, 0.0, 0j)
 ```
 
 Just write `if x:`.

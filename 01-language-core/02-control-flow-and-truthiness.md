@@ -244,7 +244,25 @@ flowchart TD
 ```
 
 > **Memory trick:** read `else` as **"no break"**.
+Cases
+# 1) Loop finishes normally: else runs
+for i in [1, 2, 3]:
+    pass
+else:
+    print("else ran")        # prints
 
+# 2) Break happens: else is skipped
+for i in [1, 2, 3]:
+    if i == 2:
+        break
+else:
+    print("else ran")        # does not print
+
+# 3) Empty loop: the body never runs, but else DOES run
+for i in []:
+    print(i)
+else:
+    print("else ran")        # prints
 ---
 
 ## 7. The walrus operator `:=` (Python 3.8+)

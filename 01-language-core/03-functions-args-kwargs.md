@@ -35,7 +35,8 @@ greet(name="Asha", city="Pune")        # keyword: matched by name
 greet(city="Pune", name="Asha")        # keyword: order doesn't matter
 ```
 With positional args, swapping the order silently gives the wrong result:
-
+Positional args must come first, then keyword args.
+A parameter with a default becomes optional. Parameters with defaults must come after those without.
 ---
 
 ## 2. Functions are objects (first-class)

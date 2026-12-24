@@ -26,6 +26,15 @@ def min_max(nums):
 low, high = min_max([4, 1, 9])       # unpacking
 print(low, high)                      # 1 9
 ```
+```python
+def greet(name, city):
+    print(f"{name} from {city}")
+
+greet("Asha", "Pune")                  # positional: 1st -> name, 2nd -> city
+greet(name="Asha", city="Pune")        # keyword: matched by name
+greet(city="Pune", name="Asha")        # keyword: order doesn't matter
+```
+With positional args, swapping the order silently gives the wrong result:
 
 ---
 

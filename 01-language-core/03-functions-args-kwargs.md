@@ -47,6 +47,26 @@ show(1, 2, x=10, y=20)
 # (1, 2)
 # {'x': 10, 'y': 20}
 ```
+-- Python collects the extra positional args into a tuple named args, and the extra keyword args into a dict named kwargs. This is called packing.
+
+## map, filter function
+
+map and filter both take a function and an iterable, and return a lazy iterator.
+
+map(func, items): transforms every item
+filter(func, items): keeps only the items where func returns truthy
+```python
+nums = [1, 2, 3, 4]
+
+result = map(lambda n: n * 2, nums)
+print(list(result))        # [2, 4, 6, 8]
+```
+```python
+nums = [1, 2, 3, 4, 5, 6]
+
+result = filter(lambda n: n % 2 == 0, nums)
+print(list(result))        # [2, 4, 6]
+```
 ---
 
 ## 2. Functions are objects (first-class)
@@ -79,7 +99,10 @@ flowchart LR
 double = lambda x: x * 2
 print(sorted(["bb", "a", "ccc"], key=lambda s: len(s)))   # ['a', 'bb', 'ccc']
 ```
-
+```python
+square = lambda x: x * x      
+print(square(5))              # 25
+```
 Use `lambda` for short one-liners (mostly as `key=`). For anything longer, use `def`.
 
 ---
@@ -206,7 +229,7 @@ print(add_item("b"))   # ['a', 'b']   <- surprise! the same list is reused
 
 ### Why it happens
 
-Default values are created **once**, when the `def` line runs, not each time you call the function.
+Default values are created **once**, when the `def` line runs, not each time you call the function (and since list is mutable so it appends)
 
 ```mermaid
 flowchart TD

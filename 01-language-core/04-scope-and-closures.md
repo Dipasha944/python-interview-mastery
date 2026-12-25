@@ -87,6 +87,10 @@ flowchart LR
     B --> C["Right side reads local count"]
     C --> D["Local not assigned yet<br/>UnboundLocalError"]
 ```
+Python decides this before running the function, when it reads the code.
+Before running: Python sees count = ... inside the function and marks count as local for the whole function.
+When running: it evaluates count + 1, so it looks for count in the local scope. It's there but has no value yet, so you get UnboundLocalError.
+It never checks the global count, because the name is already marked local.
 
 ---
 
